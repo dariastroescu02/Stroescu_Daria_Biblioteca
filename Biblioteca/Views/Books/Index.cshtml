@@ -5,6 +5,10 @@
 <form asp-action="Index" method="get" class="mb-3">
     Cauta dupa titlu:
     <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" />
+    Pret de la
+    <input type="number" name="minPrice" min="0" step="0.01" value="@ViewData["MinPrice"]" style="width: 7em" />
+    pana la
+    <input type="number" name="maxPrice" min="0" step="0.01" value="@ViewData["MaxPrice"]" style="width: 7em" />
     <button type="submit" class="btn btn-primary btn-sm">Cauta</button>
     <a asp-action="Index">Toata lista</a>
 </form>
@@ -12,12 +16,15 @@
     <thead>
         <tr>
             <th><a asp-action="Index" asp-route-sortOrder="@ViewData["TitleSortParm"]"
-                   asp-route-currentFilter="@ViewData["CurrentFilter"]">Titlu</a></th>
+                   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                   asp-route-minPrice="@ViewData["MinPrice"]" asp-route-maxPrice="@ViewData["MaxPrice"]">Titlu</a></th>
             <th><a asp-action="Index" asp-route-sortOrder="@ViewData["AuthorSortParm"]"
-                   asp-route-currentFilter="@ViewData["CurrentFilter"]">Autor</a></th>
+                   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                   asp-route-minPrice="@ViewData["MinPrice"]" asp-route-maxPrice="@ViewData["MaxPrice"]">Autor</a></th>
             <th>Gen</th>
             <th><a asp-action="Index" asp-route-sortOrder="@ViewData["PriceSortParm"]"
-                   asp-route-currentFilter="@ViewData["CurrentFilter"]">Pret</a></th>
+                   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                   asp-route-minPrice="@ViewData["MinPrice"]" asp-route-maxPrice="@ViewData["MaxPrice"]">Pret</a></th>
             <th>Comenzi</th>
             <th></th>
         </tr>
@@ -47,9 +54,11 @@
 <a asp-action="Index" asp-route-sortOrder="@ViewData["CurrentSort"]"
    asp-route-pageNumber="@(Model.PageIndex - 1)"
    asp-route-currentFilter="@ViewData["CurrentFilter"]"
+   asp-route-minPrice="@ViewData["MinPrice"]" asp-route-maxPrice="@ViewData["MaxPrice"]"
    class="btn btn-outline-primary @prevDisabled">Inapoi</a>
 <a asp-action="Index" asp-route-sortOrder="@ViewData["CurrentSort"]"
    asp-route-pageNumber="@(Model.PageIndex + 1)"
    asp-route-currentFilter="@ViewData["CurrentFilter"]"
+   asp-route-minPrice="@ViewData["MinPrice"]" asp-route-maxPrice="@ViewData["MaxPrice"]"
    class="btn btn-outline-primary @nextDisabled">Inainte</a>
 <span class="ms-2">Pagina @Model.PageIndex din @Model.TotalPages</span>

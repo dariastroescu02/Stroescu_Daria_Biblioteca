@@ -23,7 +23,8 @@ namespace Biblioteca.Controllers
         }
 
         public async Task<IActionResult> Index(string? sortOrder, string? currentFilter,
-                                               string? searchString, int? pageNumber)
+                                               string? searchString, int? pageNumber,
+                                               decimal? minPrice, decimal? maxPrice)
         {
             ViewData["CurrentSort"] = sortOrder;
             ViewData["TitleSortParm"] = sortOrder == "title" ? "title_desc" : "title";
@@ -32,9 +33,15 @@ namespace Biblioteca.Controllers
             if (searchString != null) pageNumber = 1;
             else searchString = currentFilter;
             ViewData["CurrentFilter"] = searchString;
+            ViewData["MinPrice"] = minPrice;
+            ViewData["MaxPrice"] = maxPrice;
             var books = _context.Book.AsQueryable();
             if (!string.IsNullOrEmpty(searchString))
                 books = books.Where(b => b.Title.Contains(searchString));
+            if (minPrice != null)
+                books = books.Where(b => b.Price >= minPrice);
+            if (maxPrice != null)
+                books = books.Where(b => b.Price <= maxPrice);
             books = sortOrder switch
             {
                 "title"      => books.OrderBy(b => b.Title),
