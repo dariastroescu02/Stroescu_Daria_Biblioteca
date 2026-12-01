@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Biblioteca.Data;
 using Biblioteca.Models;
+using Biblioteca.ViewModels;
 
 namespace Biblioteca.Controllers
 {
@@ -32,13 +33,35 @@ namespace Biblioteca.Controllers
             }
 
             var author = await _context.Author
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (author == null)
             {
                 return NotFound();
             }
 
-            return View(author);
+            var books = await _context.Book
+                .Where(b => b.AuthorID == id)
+                .OrderBy(b => b.Year)
+                .Select(b => new AuthorBookRow(b.ID, b.Title,
+                    b.Genre != null ? b.Genre.Name : "",
+                    b.Price, b.Orders.Count()))
+                .ToListAsync();
+            var years = await _context.Book
+                .Where(b => b.AuthorID == id)
+                .GroupBy(b => b.AuthorID)
+                .Select(g => new { First = g.Min(b => b.Year), Last = g.Max(b => b.Year) })
+                .FirstOrDefaultAsync();
+
+            var vm = new AuthorDetailsViewModel
+            {
+                Author = author,
+                Books = books,
+                TotalOrders = await _context.Order.CountAsync(o => o.Book.AuthorID == id),
+                FirstYear = years?.First,
+                LastYear = years?.Last
+            };
+            return View(vm);
         }
 
         public IActionResult Create()
