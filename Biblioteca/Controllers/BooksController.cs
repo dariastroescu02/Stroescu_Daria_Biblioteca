@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -13,16 +14,24 @@ namespace Biblioteca.Controllers
     public class BooksController : Controller
     {
         private readonly LibraryContext _context;
+        private readonly ILogger<BooksController> _logger;
 
-        public BooksController(LibraryContext context)
+        public BooksController(LibraryContext context, ILogger<BooksController> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index()
         {
-            var libraryContext = _context.Book.Include(b => b.Genre);
-            return View(await libraryContext.ToListAsync());
+            var sw = Stopwatch.StartNew();
+            var rows = await _context.Book
+                .Select(b => new BookRow(b.Title,
+                    b.Author!.FirstName + " " + b.Author.LastName,
+                    b.Orders.Count))
+                .ToListAsync();
+            _logger.LogInformation("Index: {Ms} ms", sw.ElapsedMilliseconds);
+            return View(rows);
         }
 
         public async Task<IActionResult> Details(int? id)
@@ -33,6 +42,7 @@ namespace Biblioteca.Controllers
             }
 
             var book = await _context.Book
+                .Include(b => b.Author)
                 .Include(b => b.Genre)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (book == null)
@@ -45,13 +55,14 @@ namespace Biblioteca.Controllers
 
         public IActionResult Create()
         {
-            ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "ID");
+            ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "ID");
+            ViewData["GenreID"] = new SelectList(_context.Genre, "ID", "ID");
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,Title,Author,Price,GenreID")] Book book)
+        public async Task<IActionResult> Create([Bind("ID,Title,Year,Price,Description,AuthorID,GenreID")] Book book)
         {
             if (ModelState.IsValid)
             {
@@ -59,7 +70,8 @@ namespace Biblioteca.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "ID", book.GenreID);
+            ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "ID", book.AuthorID);
+            ViewData["GenreID"] = new SelectList(_context.Genre, "ID", "ID", book.GenreID);
             return View(book);
         }
 
@@ -75,13 +87,14 @@ namespace Biblioteca.Controllers
             {
                 return NotFound();
             }
-            ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "ID", book.GenreID);
+            ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "ID", book.AuthorID);
+            ViewData["GenreID"] = new SelectList(_context.Genre, "ID", "ID", book.GenreID);
             return View(book);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,Title,Author,Price,GenreID")] Book book)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,Title,Year,Price,Description,AuthorID,GenreID")] Book book)
         {
             if (id != book.ID)
             {
@@ -108,7 +121,8 @@ namespace Biblioteca.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "ID", book.GenreID);
+            ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "ID", book.AuthorID);
+            ViewData["GenreID"] = new SelectList(_context.Genre, "ID", "ID", book.GenreID);
             return View(book);
         }
 
@@ -120,6 +134,7 @@ namespace Biblioteca.Controllers
             }
 
             var book = await _context.Book
+                .Include(b => b.Author)
                 .Include(b => b.Genre)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (book == null)
