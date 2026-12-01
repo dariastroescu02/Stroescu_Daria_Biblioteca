@@ -22,10 +22,14 @@ namespace Biblioteca.Controllers
             _logger = logger;
         }
 
-        public async Task<IActionResult> Index(string? sortOrder, string? searchString)
+        public async Task<IActionResult> Index(string? sortOrder, string? currentFilter,
+                                               string? searchString, int? pageNumber)
         {
+            ViewData["CurrentSort"] = sortOrder;
             ViewData["TitleSortParm"] = sortOrder == "title" ? "title_desc" : "title";
             ViewData["PriceSortParm"] = sortOrder == "price" ? "price_desc" : "price";
+            if (searchString != null) pageNumber = 1;
+            else searchString = currentFilter;
             ViewData["CurrentFilter"] = searchString;
             var books = _context.Book.AsQueryable();
             if (!string.IsNullOrEmpty(searchString))
@@ -38,13 +42,13 @@ namespace Biblioteca.Controllers
                 "price_desc" => books.OrderByDescending(b => b.Price),
                 _            => books.OrderByDescending(b => b.Orders.Count())
             };
-            var rows = await books
+            var rows = books
                 .Select(b => new BookListItem(b.ID, b.Title,
                     b.Author != null ? b.Author.FirstName + " " + b.Author.LastName : "",
                     b.Genre != null ? b.Genre.Name : "",
-                    b.Price, b.Orders.Count))
-                .ToListAsync();
-            return View(rows);
+                    b.Price, b.Orders.Count));
+            const int pageSize = 8;
+            return View(await PaginatedList<BookListItem>.CreateAsync(rows, pageNumber ?? 1, pageSize));
         }
 
         public async Task<IActionResult> Details(int? id)
