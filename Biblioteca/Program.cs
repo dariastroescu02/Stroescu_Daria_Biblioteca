@@ -55,6 +55,45 @@ app.MapStaticAssets();
 
 app.MapLibraryApi();
 
+app.MapGet("/api/v2/readers/{id:int}/recommendations",
+    async (int id, int? top, LibraryContext db,
+           PredictionEnginePool<BookRating, BookRatingPrediction> pool) =>
+{
+    var n = Math.Clamp(top ?? 5, 1, 20);
+    var rated = await db.Rating.Where(r => r.ReaderId == id)
+                               .Select(r => r.BookID).ToListAsync();
+    var candidates = await db.Book.AsNoTracking()
+        .Where(b => !rated.Contains(b.ID))
+        .Select(b => new { b.ID, b.Title }).ToListAsync();
+    var recs = candidates
+        .Select(b => new RecommendationDto(b.ID, b.Title,
+            pool.Predict("BookRecommender",
+                new BookRating { UserId = id, BookId = b.ID }).Score, false))
+        .Where(r => !float.IsNaN(r.Score))
+        .OrderByDescending(r => r.Score)
+        .Take(n).ToList();
+    if (recs.Count == 0)
+    {
+        const int minRatings = 20;
+        recs = await db.Book.AsNoTracking()
+            .Where(b => !rated.Contains(b.ID))
+            .Select(b => new
+            {
+                b.ID,
+                b.Title,
+                Count = db.Rating.Count(r => r.BookID == b.ID),
+                Avg = db.Rating.Where(r => r.BookID == b.ID).Average(r => (double?)r.Stars) ?? 0
+            })
+            .Where(x => x.Count >= minRatings)
+            .OrderByDescending(x => x.Avg)
+            .Take(n)
+            .Select(x => new RecommendationDto(x.ID, x.Title, (float)x.Avg, true))
+            .ToListAsync();
+    }
+    return TypedResults.Ok(recs);
+})
+.WithTags("Recomandari");
+
 app.MapPost("/api/v2/books/{id:int}/pitch", async (int id, LibraryContext db, IChatClient ai) =>
 {
     var b = await db.Book.Include(x => x.Author).Include(x => x.Genre)

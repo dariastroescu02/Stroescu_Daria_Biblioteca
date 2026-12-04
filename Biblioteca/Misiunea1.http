@@ -70,3 +70,12 @@ POST {{host}}/api/v2/books/3/pitch
 
 ### Ask
 GET {{host}}/api/v2/ask?q=Ce carti de Liviu Rebreanu aveti in biblioteca si sunt disponibile?
+
+### Recomandari cititor 5
+GET {{host}}/api/v2/readers/5/recommendations
+
+###
+GET {{host}}/api/v2/readers/5/recommendations?top=3
+
+###
+GET {{host}}/api/v2/readers/999/recommendations
