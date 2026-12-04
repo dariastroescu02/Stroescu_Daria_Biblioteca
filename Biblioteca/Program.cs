@@ -24,6 +24,9 @@ builder.Services
     .FromFile(modelName: "BookRecommender",
               filePath: "MLModels/BookRecommender.zip",
               watchForChanges: true);
+builder.Services.AddPredictionEnginePool<BookText, GenrePrediction>()
+    .FromFile(modelName: "GenreClassifier",
+              filePath: "MLModels/GenreClassifier.zip", watchForChanges: true);
 
 var app = builder.Build();
 
