@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Biblioteca.Api;
 using Biblioteca.Data;
 using Biblioteca.Models;
+using Biblioteca.Services;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.ML;
 using OllamaSharp;
@@ -13,6 +14,7 @@ builder.Services.AddDbContext<LibraryContext>(options =>
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddValidation();
+builder.Services.AddScoped<RecommenderTrainer>();
 builder.Services.AddOpenApi();
 
 IChatClient chat = new OllamaApiClient(new Uri("http://localhost:11434"), "llama3.2");

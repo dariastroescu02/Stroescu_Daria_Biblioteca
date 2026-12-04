@@ -1,11 +1,12 @@
 using Biblioteca.Data;
 using Biblioteca.Models;
+using Biblioteca.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Biblioteca.Controllers;
 
-public class AdminController(LibraryContext db) : Controller
+public class AdminController(LibraryContext db, RecommenderTrainer trainer) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -35,6 +36,14 @@ public class AdminController(LibraryContext db) : Controller
         db.Rating.AddRange(ratings);
         await db.SaveChangesAsync();
         TempData["Msg"] = $"Au fost importate {ratings.Count} evaluari.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Retrain()
+    {
+        var (rmse, count) = await trainer.TrainAsync();
+        TempData["Msg"] = $"Model reantrenat pe {count} evaluari. RMSE = {rmse:0.00}";
         return RedirectToAction(nameof(Index));
     }
 }
