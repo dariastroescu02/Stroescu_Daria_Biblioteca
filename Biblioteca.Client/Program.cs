@@ -37,7 +37,7 @@ async Task Unary()
 {
     var reply = await client.RecommendAsync(new RecommendRequest { ReaderId = ReaderId, Top = 3 });
     foreach (var b in reply.Books)
-        Console.WriteLine($"{b.BookId,3}  {b.Title,-40} {b.Score,5:0.00} {(b.Fallback ? "(rezerva)" : "")}");
+        Console.WriteLine($"{b.BookId,3}  {b.Title,-40} {b.Score,5:0.00} {(b.Fallback ? "(rezerva)" : "")} {b.Label}");
 }
 
 async Task ServerStreaming()

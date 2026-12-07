@@ -13,6 +13,12 @@ public class RecommenderGrpcService(
     public override async Task<RecommendReply> Recommend(
         RecommendRequest request, ServerCallContext context)
     {
+        if (request.ReaderId <= 0)
+            throw new RpcException(new Status(StatusCode.InvalidArgument,
+                "reader_id trebuie sa fie un numar pozitiv."));
+        if (request.Top > 20)
+            throw new RpcException(new Status(StatusCode.InvalidArgument,
+                "top poate fi cel mult 20."));
         var list = await recs.RecommendAsync(
             request.ReaderId, request.Top, context.CancellationToken);
 
@@ -26,6 +32,12 @@ public class RecommenderGrpcService(
         IServerStreamWriter<BookScore> responseStream,
         ServerCallContext context)
     {
+        if (request.ReaderId <= 0)
+            throw new RpcException(new Status(StatusCode.InvalidArgument,
+                "reader_id trebuie sa fie un numar pozitiv."));
+        if (request.Top > 20)
+            throw new RpcException(new Status(StatusCode.InvalidArgument,
+                "top poate fi cel mult 20."));
         var list = await recs.RecommendAsync(
             request.ReaderId, request.Top, context.CancellationToken);
 
@@ -70,9 +82,9 @@ public class RecommenderGrpcService(
 
     private static BookScore ToMessage(RecommendationResult r) => new()
     {
-        BookId = r.BookId,
-        Title = r.Title,
-        Score = r.Score,
-        Fallback = r.Fallback
+        BookId = r.BookId, Title = r.Title, Score = r.Score, Fallback = r.Fallback,
+        Label = r.Fallback ? "Populara (cititor nou)"
+              : r.Score >= 4.0f ? "Foarte recomandata"
+              : r.Score >= 3.0f ? "Recomandata" : "Neutra"
     };
 }
