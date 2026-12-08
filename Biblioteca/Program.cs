@@ -16,6 +16,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddValidation();
 builder.Services.AddScoped<RecommenderTrainer>();
 builder.Services.AddGrpc();
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
 builder.Services.AddScoped<RecommendationService>();
 builder.Services.AddOpenApi();
 
@@ -60,6 +63,7 @@ app.MapStaticAssets();
 
 app.MapLibraryApi();
 app.MapGrpcService<RecommenderGrpcService>();
+app.MapMcp("/mcp");
 
 app.MapGet("/api/v2/readers/{id:int}/recommendations",
     async (int id, int? top, RecommendationService service) =>
