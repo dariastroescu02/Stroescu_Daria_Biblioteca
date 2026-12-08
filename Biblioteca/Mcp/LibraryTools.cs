@@ -63,4 +63,41 @@ public class LibraryTools
     {
         return await recs.RecommendAsync(readerId, Math.Clamp(top, 1, 10), ct);
     }
+
+    [McpServerTool(Name = "top_books_by_price", ReadOnly = true, Destructive = false, OpenWorld = false)]
+    [Description("Intoarce cele mai scumpe sau cele mai ieftine carti din catalog.")]
+    public static async Task<List<BookInfo>> TopBooksByPrice(
+        LibraryContext db,
+        [Description("true = cele mai scumpe; false = cele mai ieftine.")] bool mostExpensive,
+        [Description("Cate carti (1-10). Implicit 3.")] int top = 3,
+        CancellationToken ct = default)
+    {
+        var books = db.Book.AsNoTracking();
+        books = mostExpensive ? books.OrderByDescending(b => b.Price) : books.OrderBy(b => b.Price);
+        return await books.Take(Math.Clamp(top, 1, 10))
+            .Select(b => new BookInfo(b.ID, b.Title,
+                b.Author == null ? null : b.Author.FirstName + " " + b.Author.LastName,
+                b.Genre == null ? null : b.Genre.Name, b.Year, b.Price))
+            .ToListAsync(ct);
+    }
+
+    [McpServerTool(Name = "books_by_author", ReadOnly = true, Destructive = false, OpenWorld = false)]
+    [Description("Intoarce toate cartile unui autor din catalog, cautat dupa nume sau prenume, ordonate dupa an. " +
+                 "Pentru fiecare carte: ID, titlu, autor, gen, an si pret.")]
+    public static async Task<List<BookInfo>> BooksByAuthor(
+        LibraryContext db,
+        [Description("Numele sau prenumele autorului, de exemplu 'Rebreanu' sau 'Le Guin'.")] string author,
+        CancellationToken ct)
+    {
+        var a = author.Trim();
+        return await db.Book.AsNoTracking()
+            .Where(b => b.Author != null &&
+                (b.Author.LastName.Contains(a) || b.Author.FirstName.Contains(a) ||
+                 (b.Author.FirstName + " " + b.Author.LastName).Contains(a)))
+            .OrderBy(b => b.Year)
+            .Select(b => new BookInfo(b.ID, b.Title,
+                b.Author!.FirstName + " " + b.Author.LastName,
+                b.Genre == null ? null : b.Genre.Name, b.Year, b.Price))
+            .ToListAsync(ct);
+    }
 }
