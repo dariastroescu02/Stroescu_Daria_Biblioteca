@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Biblioteca.Api;
 using Biblioteca.Data;
 using Biblioteca.Models;
+using Biblioteca.Rag;
 using Biblioteca.Services;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.ML;
@@ -16,6 +17,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddValidation();
 builder.Services.AddScoped<RecommenderTrainer>();
 builder.Services.AddGrpc();
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
+    new OllamaApiClient(new Uri("http://localhost:11434"), "embeddinggemma"));
+builder.Services.AddSingleton<DocumentIndex>();
 builder.Services.AddMcpServer()
     .WithHttpTransport()
     .WithToolsFromAssembly();
@@ -46,6 +50,13 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
     db.Database.Migrate();
     LibrarySeed.Seed(db);
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
+    var index = app.Services.GetRequiredService<DocumentIndex>();
+    await index.BuildAsync(db, Path.Combine(app.Environment.ContentRootPath, "Docs", "regulament.md"));
 }
 
 if (!app.Environment.IsDevelopment())
