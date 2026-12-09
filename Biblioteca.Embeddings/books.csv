@@ -1,0 +1,41 @@
+BookId,Title,AuthorFirstName,AuthorLastName,Genre,Year,Price,Description
+1,Baltagul,Mihail,Sadoveanu,Roman romanesc,1930,32,"O femeie din munti porneste pe urmele sotului disparut si reconstituie, cu rabdare si intuitie, drumul acestuia."
+2,Enigma Otiliei,George,Calinescu,Roman romanesc,1938,45,Un tanar orfan ajunge in casa unei familii bucurestene in care mostenirea si iubirea se amesteca.
+3,Maitreyi,Mircea,Eliade,Roman romanesc,1933,38,Un inginer european in India traieste o iubire care ii pune la incercare convingerile si cultura.
+4,Ion,Liviu,Rebreanu,Roman romanesc,1920,42,Un taran ardelean este sfasiat intre dorinta de pamant si chemarea iubirii.
+5,Morometii,Marin,Preda,Roman romanesc,1955,48,"Viata unei familii din Campia Dunarii, surprinsa in anii in care lumea satului incepe sa se schimbe."
+6,"Ultima noapte de dragoste, intaia noapte de razboi",Camil,Petrescu,Roman romanesc,1930,40,"Un ofiter analizeaza obsesiv gelozia care il macina, inainte ca razboiul sa-i schimbe perspectiva."
+7,Padurea spanzuratilor,Liviu,Rebreanu,Roman romanesc,1922,39,Un ofiter prins intre datorie si constiinta in timpul Primului Razboi Mondial.
+8,Craii de Curtea-Veche,Mateiu,Caragiale,Roman romanesc,1929,36,"Trei boemi ratacesc prin Bucurestiul decadent, intr-o proza rafinata si misterioasa."
+9,Mara,Ioan,Slavici,Roman romanesc,1894,34,"O vaduva intreprinzatoare isi creste copiii intr-un oras de granita, cu socoteli si sacrificii."
+10,Amintiri din copilarie,Ion,Creanga,Nuvela,1892,28,"Nazbatiile unui copil dintr-un sat moldovenesc, povestite cu umor si nostalgie."
+11,Moara cu noroc,Ioan,Slavici,Nuvela,1881,26,"Un carciumar ambitios se lasa atras de un om periculos, iar dorinta de castig il schimba."
+12,Luceafarul si alte poezii,Mihai,Eminescu,Poezie,1883,30,"O selectie din lirica eminesciana, de la meditatie filozofica la poezia de dragoste."
+13,Plumb,George,Bacovia,Poezie,1916,24,"Poeme ale cenusiului si ale ploii, despre singuratate si apasarea orasului de provincie."
+14,Cuvinte potrivite,Tudor,Arghezi,Poezie,1927,27,Poezie care cauta frumusetea in lucrurile aspre si intrebari despre credinta.
+15,Fundatia,Isaac,Asimov,SF,1951,44,Un matematician prevede caderea unui imperiu galactic si pune la cale un plan pe o mie de ani.
+16,Dune,Frank,Herbert,SF,1965,55,"Pe o planeta desertica, controlul unei resurse rare decide soarta unui imperiu."
+17,Solaris,Stanislaw,Lem,SF,1961,41,Cercetatorii unei statii spatiale incearca sa inteleaga un ocean care pare sa gandeasca.
+18,Neuromancer,William,Gibson,SF,1984,43,Un hacker decazut primeste o ultima misiune intr-o lume dominata de corporatii si retele.
+19,Mana stanga a intunericului,Ursula K.,Le Guin,SF,1969,42,Un trimis pe o planeta inghetata invata sa inteleaga o societate fara genuri fixe.
+20,Hobbitul,J.R.R.,Tolkien,Fantasy,1937,39,"Un hobbit comod pleaca, fara voia lui, intr-o aventura cu pitici si un dragon."
+21,Numele vantului,Patrick,Rothfuss,Fantasy,2007,52,"Un erou legendar isi povesteste singur adevarata viata, de la copilarie la academia de magie."
+22,Un vrajitor din Terramare,Ursula K.,Le Guin,Fantasy,1968,37,Un tanar vrajitor elibereaza o umbra din greseala si trebuie sa o infrunte.
+23,Culoarea magiei,Terry,Pratchett,Fantasy,1983,35,"Un vrajitor nepriceput insoteste primul turist din Lumea Disc, intr-o parodie plina de umor."
+24,Crima din Orient Express,Agatha,Christie,Politist,1934,33,Un detectiv celebru investigheaza o crima comisa intr-un tren blocat de zapada.
+25,Cainele din Baskerville,Arthur Conan,Doyle,Politist,1902,29,O legenda de familie si un caine misterios pun la incercare logica unui detectiv.
+26,Numele trandafirului,Umberto,Eco,Politist,1980,49,"Intr-o manastire medievala, un calugar investigheaza morti legate de o biblioteca secreta."
+27,Fata cu un tatuaj de dragon,Stieg,Larsson,Politist,2005,46,Un jurnalist si o hackerita cerceteaza disparitia unei tinere de acum patruzeci de ani.
+28,Clean Code,Robert C.,Martin,Programare,2008,189,"Principii si exemple pentru cod lizibil, usor de testat si de intretinut."
+29,The Pragmatic Programmer,David,Thomas,Programare,1999,175,Obiceiuri si tehnici practice pentru programatori care vor sa-si perfectioneze meseria.
+30,Designing Data-Intensive Applications,Martin,Kleppmann,Programare,2017,210,"Cum functioneaza bazele de date, replicarea si sistemele distribuite din spatele aplicatiilor moderne."
+31,C# in Depth,Jon,Skeet,Programare,2019,195,O incursiune detaliata in evolutia limbajului C# si in felul in care functioneaza intern.
+32,Domain-Driven Design,Eric,Evans,Programare,2003,220,Cum modelam software-ul complex in jurul limbajului si regulilor domeniului de business.
+33,Sapiens,Yuval Noah,Harari,Istorie si eseu,2011,58,"O istorie a speciei umane, de la vanatorii-culegatori la revolutiile stiintifice."
+34,"Arme, germeni si otel",Jared,Diamond,Istorie si eseu,1997,62,"De ce unele societati au dominat altele? Un raspuns din geografie, biologie si istorie."
+35,Istoria critica a romanilor,Lucian,Boia,Istorie si eseu,1997,47,O analiza a felului in care miturile istorice au modelat constiinta nationala.
+36,Jurnalul fericirii,Nicolae,Steinhardt,Istorie si eseu,1991,54,Marturia unui intelectual despre detentia politica si despre transformarea sa interioara.
+37,"Carte noua, fara evaluari",Ana,Exemplu,Istorie si eseu,2021,39,"Eseu fictiv folosit ca exemplu de carte recenta, fara evaluari suficiente (pentru discutia cold-start)."
+38,1984,George,Orwell,Clasic universal,1949,37,"Intr-un stat totalitar, un functionar incearca sa-si pastreze libertatea de a gandi."
+39,Mandrie si prejudecata,Jane,Austen,Clasic universal,1813,31,O tanara inteligenta si un aristocrat orgolios isi depasesc primele impresii.
+40,Crima si pedeapsa,Feodor,Dostoievski,Clasic universal,1866,44,Un student sarac comite o crima si se confrunta apoi cu propria constiinta.
