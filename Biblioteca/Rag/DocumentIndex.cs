@@ -8,7 +8,7 @@ namespace Biblioteca.Rag;
 
 public class DocumentIndex
 {
-    public const string ChunkMode = "sectiuni";          // "document" | "sectiuni" | "propozitii"
+    public const string ChunkMode = "sectiuni";
 
     private readonly VectorStoreCollection<string, DocumentChunk> _collection;
     private readonly ILogger<DocumentIndex> _log;

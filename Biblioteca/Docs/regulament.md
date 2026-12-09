@@ -1,6 +1,6 @@
 # Regulamentul Bibliotecii FSEGA
 
-> Document FICTIV, scris pentru exercitiile cursului „Dezvoltarea de sisteme de tip BigData”. Nu este regulamentul real al vreunei biblioteci.
+> Document FICTIV, scris pentru exercitiile cursului "Dezvoltarea de sisteme de tip BigData". Nu este regulamentul real al vreunei biblioteci.
 
 ## 1. Cine poate imprumuta
 

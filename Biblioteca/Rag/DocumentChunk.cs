@@ -5,10 +5,10 @@ namespace Biblioteca.Rag;
 public class DocumentChunk
 {
     [VectorStoreKey]
-    public string Id { get; set; } = "";                 // de ex. "regulament-06" sau "carte-4"
+    public string Id { get; set; } = "";
 
     [VectorStoreData(IsIndexed = true)]
-    public string Source { get; set; } = "";             // "regulament" sau "carte" (se poate filtra)
+    public string Source { get; set; } = "";
 
     [VectorStoreData]
     public string Title { get; set; } = "";
