@@ -17,8 +17,10 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddValidation();
 builder.Services.AddScoped<RecommenderTrainer>();
 builder.Services.AddGrpc();
+var embeddingSettings = builder.Configuration.GetSection("Embeddings").Get<EmbeddingSettings>() ?? new();
+builder.Services.AddSingleton(embeddingSettings);
 builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
-    new OllamaApiClient(new Uri("http://localhost:11434"), "embeddinggemma"));
+    new OllamaApiClient(new Uri("http://localhost:11434"), embeddingSettings.Model));
 builder.Services.AddSingleton<DocumentIndex>();
 builder.Services.AddMcpServer()
     .WithHttpTransport()

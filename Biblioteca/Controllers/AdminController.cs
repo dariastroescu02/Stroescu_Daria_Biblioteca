@@ -1,16 +1,18 @@
 using Biblioteca.Data;
 using Biblioteca.Models;
+using Biblioteca.Rag;
 using Biblioteca.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Biblioteca.Controllers;
 
-public class AdminController(LibraryContext db, RecommenderTrainer trainer) : Controller
+public class AdminController(LibraryContext db, RecommenderTrainer trainer, DocumentIndex index) : Controller
 {
     public async Task<IActionResult> Index()
     {
         ViewBag.Ratings = await db.Rating.CountAsync();
+        ViewBag.Index = index;
         return View();
     }
 

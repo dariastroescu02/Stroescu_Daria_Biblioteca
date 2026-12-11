@@ -8,3 +8,15 @@
 <form asp-action="Retrain" method="post">
     <button type="submit" class="btn btn-warning btn-sm">Reantreneaza modelul de recomandare</button>
 </form>
+
+<h2 class="mt-5">Indexul de documente</h2>
+@{ var ix = (Biblioteca.Rag.DocumentIndex)ViewBag.Index; }
+<table class="table table-sm w-auto">
+    <tr><th>Model de embeddings</th><td>@ix.Settings.Model</td></tr>
+    <tr><th>Dimensiunea vectorilor</th><td>@ix.Dimension</td></tr>
+    <tr><th>Prefix la intrebare</th><td><code>@(ix.Settings.QueryPrefix == "" ? "fara" : ix.Settings.QueryPrefix)</code></td></tr>
+    <tr><th>Prefix la fragment</th><td><code>@(ix.Settings.DocumentPrefix == "" ? "fara" : ix.Settings.DocumentPrefix)</code></td></tr>
+    <tr><th>Impartirea regulamentului</th><td>@Biblioteca.Rag.DocumentIndex.ChunkMode</td></tr>
+    <tr><th>Fragmente din regulament</th><td>@ix.Fragments</td></tr>
+    <tr><th>Carti indexate</th><td>@ix.Books</td></tr>
+</table>
